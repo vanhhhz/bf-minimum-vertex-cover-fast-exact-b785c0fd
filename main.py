@@ -396,13 +396,9 @@ def main() -> None:
         in_path = sys.argv[1]
         out_path = sys.argv[2]
     else:
-        in_path = ""
-        out_path = ""
-        for name in os.listdir("/input"):
-            if name.endswith(".in"):
-                in_path = "/input/" + name
-                out_path = "/output/" + name[:-3] + ".out"
-                break
+        name = next((n for n in os.listdir("/input") if n.endswith(".in")), "")
+        in_path = "/input/" + name if name else ""
+        out_path = "/output/" + name[:-3] + ".out" if name else ""
 
     with open(in_path, "rb") as f:
         tokens = f.read().split()
