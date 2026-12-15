@@ -417,11 +417,13 @@ def main() -> None:
             out[gi] = "0"
             continue
         adj = [0] * n
+        bits = [1 << i for i in range(n)]
         for _ in range(m):
             u = next(it)
             v = next(it)
-            adj[u] |= 1 << v
-            adj[v] |= 1 << u
+            if u != v:
+                adj[u] |= bits[v]
+                adj[v] |= bits[u]
         out[gi] = str(solve_graph(n, adj))
 
     with open(out_path, "wb") as f:
